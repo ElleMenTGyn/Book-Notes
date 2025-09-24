@@ -1,0 +1,6 @@
+<%- include('../partials/header'); %>
+    <h2>Novo livro</h2>
+
+    <%- include('../partials/book_form', { action: '/books' , method: 'post' , errors, book }) %>
+
+        <%- include('../partials/footer'); %>

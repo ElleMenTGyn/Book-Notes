@@ -1,0 +1,1 @@
+Pequena aplicação full-stack para registrar leituras: criação/edição/exclusão, listagem com resumo “clampado”, e capas via Open Library usando ISBN (com fallback). Feita com Node.js/Express, EJS, PostgreSQL e CSS Grid, inclui validação server-side, toolbar de ações e layout responsivo.

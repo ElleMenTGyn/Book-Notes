@@ -1,0 +1,7 @@
+<%- include('../partials/header'); %>
+    <h2>Editar livro</h2>
+
+    <%- include('../partials/book_form', { action: `/books/${book.id}`, method: 'post' , errors, book,
+        submitLabel: 'Salvar alterações' }) %>
+
+        <%- include('../partials/footer'); %>

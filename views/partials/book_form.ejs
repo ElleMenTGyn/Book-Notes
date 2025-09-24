@@ -1,0 +1,83 @@
+<% const _action=typeof action !=='undefined' ? action : '#' ; const _method=typeof method !=='undefined' ? method
+    : 'post' ; const _submit=typeof submitLabel !=='undefined' ? submitLabel : 'Salvar' ; const
+    _errors=Array.isArray(errors) ? errors : []; const _book=book || {}; %>
+
+    <% if (_errors.length) { %>
+        <ul class="errors">
+            <% for (const e of _errors) { %>
+                <li>
+                    <%= e %>
+                </li>
+                <% } %>
+        </ul>
+        <% } %>
+
+            <form action="<%= _action %>" method="<%= _method %>" class="form" novalidate>
+                <label>
+                    Título*
+                    <input name="title" required value="<%= _book.title || '' %>" autocomplete="off" autofocus>
+                </label>
+
+                <label>
+                    Autor*
+                    <input name="author" required value="<%= _book.author || '' %>" autocomplete="off">
+                </label>
+
+                <div class="row">
+                    <label>
+                        ISBN-10
+                        <input name="isbn10" maxlength="10" inputmode="latin" pattern="[0-9Xx]{10}"
+                            title="10 caracteres: dígitos ou X (ex.: 0132350882 ou 013235088X)"
+                            value="<%= _book.isbn10 || '' %>" autocomplete="off">
+                    </label>
+
+                    <label>
+                        ISBN-13
+                        <input name="isbn13" maxlength="13" inputmode="numeric" pattern="\\d{13}"
+                            title="13 dígitos (ex.: 9780132350884)" value="<%= _book.isbn13 || '' %>"
+                            autocomplete="off">
+                    </label>
+                </div>
+
+                <div class="row">
+                    <label>
+                        Data lida*
+                        <input type="date" name="date_read" required
+                            value="<%= (_book.date_read?.toISOString?.() ? _book.date_read.toISOString().slice(0,10) : _book.date_read) || '' %>">
+                    </label>
+
+                    <label>
+                        Nota (0–10)*
+                        <input type="number" name="rating" min="0" max="10" step="1" required
+                            value="<%= _book.rating ?? '' %>">
+                    </label>
+                </div>
+
+                <label>
+                    Resumo*
+                    <textarea name="summary" rows="8" required
+                        placeholder="Escreva um breve resumo ou destaques do livro…"><%= (_book.summary || '') %></textarea>
+                </label>
+
+                <div class="toolbar">
+                    <button type="submit" class="btn btn--primary">
+                        <%= _submit %>
+                    </button>
+                    <a class="btn btn--ghost" href="/">Cancelar</a>
+                    <span class="spacer"></span>
+                    <a class="btn" href="/">Início</a>
+                </div>
+            </form>
+
+            <script>
+                // Trim básico nos campos de texto antes de enviar (evita espaços/quebras iniciais)
+                (function () {
+                    const form = document.currentScript.closest('form');
+                    form.addEventListener('submit', () => {
+                        ['title', 'author', 'isbn10', 'isbn13', 'summary'].forEach(n => {
+                            const el = form.elements[n];
+                            if (el && typeof el.value === 'string') el.value = el.value.trim();
+                        });
+                    });
+                })();
+            </script>

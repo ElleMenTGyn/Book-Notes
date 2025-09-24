@@ -1,0 +1,79 @@
+<%- include('../partials/header'); %>
+
+    <% const isbn=book.isbn13 || book.isbn10; %>
+        <% const dateStr=book.date_read?.toISOString?.() ? book.date_read.toISOString().slice(0,10) : book.date_read; %>
+
+            <div class="toolbar">
+                <a class="btn btn--ghost" href="/">← Voltar</a>
+                <a class="btn btn--ghost" href="/">Início</a>
+                <span class="spacer"></span>
+                <a class="btn" href="/books/new">+ Adicionar</a>
+                <a class="btn" href="/books/<%= book.id %>/edit">Editar</a>
+
+                <form action="/books/<%= book.id %>/delete" method="post" style="display:inline"
+                    onsubmit="return confirm('Excluir este livro?');">
+                    <button type="submit" class="btn btn--danger">Excluir</button>
+                </form>
+            </div>
+
+            <article class="book">
+                <div class="book-cover">
+                    <% if (isbn) { %>
+                        <img src="https://covers.openlibrary.org/b/isbn/<%= isbn %>-L.jpg?default=false"
+                            alt="Capa de <%= book.title %>"
+                            onerror="this.onerror=null; this.src='/assets/placeholder-cover.png';" />
+                        <% } else { %>
+                            <img src="/assets/placeholder-cover.png" alt="Capa não disponível" />
+                            <% } %>
+                </div>
+
+                <div class="book-body">
+                    <h2>
+                        <%= book.title %>
+                    </h2>
+                    <p><strong>Autor:</strong>
+                        <%= book.author %>
+                    </p>
+                    <p><strong>Data lida:</strong>
+                        <%= dateStr %>
+                    </p>
+                    <p><strong>Nota:</strong>
+                        <%= book.rating %>/10
+                    </p>
+
+                    <hr />
+
+                    <h3>Resumo</h3>
+                    <p style="white-space:pre-wrap">
+                        <%= (book.summary || '' ).trim() %>
+                    </p>
+                </div>
+            </article>
+
+            <style>
+                .book {
+                    display: grid;
+                    grid-template-columns: 180px 1fr;
+                    gap: 20px;
+                }
+
+                .book-cover img {
+                    width: 180px;
+                    height: auto;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+                }
+
+                @media (max-width:640px) {
+                    .book {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .book-cover img {
+                        width: 100%;
+                        max-width: 300px;
+                    }
+                }
+            </style>
+
+            <%- include('../partials/footer'); %>

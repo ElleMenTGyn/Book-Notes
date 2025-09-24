@@ -1,0 +1,51 @@
+<%- include('../partials/header'); %>
+
+    <section>
+        <h2>Minhas notas de livros</h2>
+
+        <div class="toolbar">
+            <a class="btn btn--ghost" href="/">Início</a>
+            <span class="spacer"></span>
+            <a class="btn btn--primary" href="/books/new">+ Adicionar livro</a>
+        </div>
+
+        <% if (!books || books.length===0) { %>
+            <p>Nenhum livro ainda. Em breve vamos adicionar o formulário de criação.</p>
+            <% } else { %>
+                <ul class="books">
+                    <% for (const b of books) { const isbn=b.isbn13 || b.isbn10; const coverUrl=isbn ?
+                        `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`
+                        : '/assets/placeholder-cover.png' ; const dateStr=b.date_read?.toISOString?.() ?
+                        b.date_read.toISOString().slice(0,10) : b.date_read; %>
+                        <li class="book-card">
+                            <img class="cover cover--list" src="<%= coverUrl %>" alt="" aria-hidden="true"
+                                loading="lazy" onerror="this.onerror=null; this.src='/assets/placeholder-cover.png';" />
+
+                            <div class="book-card__body">
+                                <a href="/books/<%= b.id %>" class="book-card__title">
+                                    <span class="book-title">
+                                        <%= b.title %>
+                                    </span>
+                                    <span class="book-author"> — <%= b.author %></span>
+                                </a>
+
+                                <div class="book-card__meta">
+                                    Lido em: <%= dateStr %> · Nota: <%= b.rating %>/10
+                                </div>
+
+                                <p class="book-card__summary">
+                                    <%= (b.preview || '' ).trim().replace(/\s+/g, ' ' ) %>...
+                                </p>
+
+                                <div class="toolbar" style="margin-top:8px">
+                                    <a class="btn btn--ghost" href="/books/<%= b.id %>">Ver detalhes</a>
+                                    <a class="btn" href="/books/<%= b.id %>/edit">Editar</a>
+                                </div>
+                            </div>
+                        </li>
+                        <% } %>
+                </ul>
+                <% } %>
+    </section>
+
+    <%- include('../partials/footer'); %>
